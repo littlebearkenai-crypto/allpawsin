@@ -3,70 +3,67 @@
   --forest:#27391f; --gold:#b08b2e; --rust:#8c4a2f; --card:#faf3e3;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:'IM Fell English',Georgia,serif;font-size:18px;line-height:1.55;color:var(--ink);
+body{margin:0;font-family:'Alegreya',Georgia,serif;font-size:19px;line-height:1.6;color:var(--ink);
   background:var(--parchment);
   background-image:repeating-linear-gradient(0deg,rgba(120,90,40,.035) 0 2px,transparent 2px 4px);}
 a{color:var(--rust)}
 .wrap{max-width:880px;margin:0 auto;padding:0 16px}
-/* mast */
 .mast{background:linear-gradient(180deg,var(--forest),#223318);color:var(--parchment);text-align:center;padding:22px 16px 0;border-bottom:4px double var(--gold)}
 .brand{display:inline-flex;align-items:center;gap:12px;color:var(--parchment);text-decoration:none}
 .brand .paw{width:40px;height:40px;color:var(--gold)}
-.brand span{font-family:'Uncial Antiqua',serif;font-size:2.1rem;letter-spacing:.5px}
+.brand span{font-family:'Uncial Antiqua',serif;font-size:2rem;letter-spacing:.5px}
 .motto{margin:6px 0 14px;font-style:italic;color:#d8c79a}
 .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding-bottom:12px}
-.menu a{color:var(--parchment);text-decoration:none;padding:6px 13px;border:1px solid #4a5f3a;border-radius:3px;background:#31472a;font-size:.95rem}
+.menu a{color:var(--parchment);text-decoration:none;padding:6px 13px;border:1px solid #4a5f3a;border-radius:3px;background:#31472a;font-size:.98rem}
 .menu a:hover{background:var(--moss)}
 .menu a.on{background:var(--gold);color:var(--forest);border-color:var(--gold);font-weight:bold}
-/* hero */
 .hero img{width:100%;display:block;border-bottom:3px solid var(--gold)}
-/* layout */
 main{padding:26px 0 10px}
-h1,h2,h3{font-family:'Uncial Antiqua',serif;color:var(--forest);font-weight:normal;line-height:1.2}
-h1{font-size:1.9rem;margin:8px 0 4px}
-h2{font-size:1.35rem;margin:26px 0 8px}
-.lead{font-size:1.05rem}
+h1,h2,h3{font-family:'Almendra',serif;color:var(--forest);font-weight:normal;line-height:1.25}
+h1{font-size:1.85rem;margin:8px 0 6px}
+h2{font-size:1.4rem;margin:26px 0 8px}
+h3{font-size:1.15rem;margin:18px 0 4px}
+.lead{font-size:1.08rem}
 .knot{color:var(--gold);margin:18px auto;max-width:480px;opacity:.8}
 .knot svg{width:100%;height:28px;display:block}
-/* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}
-.card{background:var(--card);border:1px solid #d8c79a;border-radius:6px;padding:16px 18px;text-decoration:none;color:var(--ink);display:block;
-  box-shadow:0 2px 0 #d8c79a;transition:transform .12s}
+.card{background:var(--card);border:1px solid #d8c79a;border-radius:6px;padding:16px 18px;text-decoration:none;color:var(--ink);display:block;box-shadow:0 2px 0 #d8c79a;transition:transform .12s}
 .card:hover{transform:translateY(-2px)}
-.card h3{margin:0 0 6px;color:var(--rust);font-size:1.15rem}
+.card h3{margin:0 0 6px;color:var(--rust)}
 .card p{margin:0;font-size:.98rem}
-/* ledger table */
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid #d8c79a;font-size:1rem}
-th{font-family:'Uncial Antiqua',serif;font-weight:normal;text-align:left;color:var(--forest);background:var(--parchment-2);padding:10px 12px;border-bottom:2px solid var(--gold)}
+th{font-family:'Almendra',serif;font-weight:normal;text-align:left;color:var(--forest);background:var(--parchment-2);padding:10px 12px;border-bottom:2px solid var(--gold)}
 td{padding:9px 12px;border-bottom:1px solid #e4d6b4;vertical-align:top}
 td.num,th.num{text-align:right;white-space:nowrap}
 tr:nth-child(even) td{background:#f6ecd6}
 .note{font-style:italic;color:#5d4c33}
-/* faq */
 details{background:var(--card);border:1px solid #d8c79a;border-radius:6px;padding:12px 16px;margin:10px 0}
-summary{cursor:pointer;font-family:'Uncial Antiqua',serif;color:var(--forest);font-size:1.08rem}
+summary{cursor:pointer;font-family:'Almendra',serif;color:var(--forest);font-size:1.12rem}
 details[open] summary{color:var(--rust)}
 details p{margin:10px 0 2px}
-/* shop */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:18px 0}
 .item{background:var(--card);border:1px solid #d8c79a;border-radius:6px;overflow:hidden}
 .item img{width:100%;height:260px;object-fit:cover;display:block}
 .item .pad{padding:12px 16px 16px}
 .item h3{margin:4px 0 6px;color:var(--rust)}
-.item .tag{font-size:.9rem;color:#5d4c33;font-style:italic}
-/* buttons */
+.item .tag{font-size:.95rem;color:#5d4c33;font-style:italic}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
 .btn{display:inline-block;background:var(--moss);color:var(--parchment);text-decoration:none;padding:10px 20px;border-radius:4px;border:1px solid var(--forest);font-size:1.05rem}
 .btn:hover{background:var(--forest)}
 .btn.ghost{background:transparent;color:var(--forest);border:1.5px solid var(--moss)}
 .btn.ghost:hover{background:var(--moss);color:var(--parchment)}
-/* contact strip */
+.paperwork{background:var(--card);border:1px solid #d8c79a;border-radius:6px;padding:6px 20px 18px;margin:14px 0}
+.paperwork h3{color:var(--rust);border-bottom:1px dotted #cbb98a;padding-bottom:4px}
+.paperwork ul{margin:8px 0 4px;padding-left:0;list-style:none}
+.paperwork li{padding:5px 0 5px 26px;border-bottom:1px dotted #e0d2ac;position:relative}
+.paperwork li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:14px;border:1.5px solid var(--moss);border-radius:3px;background:var(--parchment)}
 .contact-strip{background:var(--parchment-2);border:1px solid #d8c79a;border-radius:6px;padding:18px 20px;margin:22px 0 10px;text-align:center}
 .contact-strip h2{margin:0 0 4px}
 .contact-strip p{margin:0 0 8px}
 .contact-strip .btns{justify-content:center;margin:6px 0 0}
 footer{border-top:3px double var(--gold);margin-top:30px;padding:16px 0 26px;text-align:center;color:#5d4c33}
-footer .small{font-size:.88rem;font-style:italic;margin:4px 0 0}
+footer .small{font-size:.9rem;font-style:italic;margin:4px 0 0}
 ul.plain{list-style:none;padding-left:0}
 ul.plain li{padding:6px 0;border-bottom:1px dotted #cbb98a}
-@media (max-width:560px){ .brand span{font-size:1.6rem} h1{font-size:1.5rem} }
+@media print{.menu,.contact-strip,.hero img{display:none}.paperwork{border:none}body{background:#fff}}
+@media (max-width:560px){ .brand span{font-size:1.5rem} h1{font-size:1.5rem} }
