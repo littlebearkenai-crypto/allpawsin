@@ -77,3 +77,5 @@ form.paperwork .hint{font-size:.92rem;font-style:italic;color:#5d4c33;margin:2px
 form.paperwork button.btn{margin-top:18px;background:var(--moss);color:var(--parchment);border:1px solid var(--forest);padding:12px 26px;font-family:'Almendra',serif;font-size:1.15rem;border-radius:4px;cursor:pointer}
 form.paperwork button.btn:hover{background:var(--forest)}
 @media print{form.paperwork input,form.paperwork textarea{border:none;background:transparent}form.paperwork button{display:none}}
+.privacy-note{margin:0 0 18px}
+.privacy-note h3{margin:0 0 6px;color:var(--forest)}
