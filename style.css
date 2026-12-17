@@ -67,3 +67,13 @@ ul.plain{list-style:none;padding-left:0}
 ul.plain li{padding:6px 0;border-bottom:1px dotted #cbb98a}
 @media print{.menu,.contact-strip,.hero img{display:none}.paperwork{border:none}body{background:#fff}}
 @media (max-width:560px){ .brand span{font-size:1.5rem} h1{font-size:1.5rem} }
+
+/* intake form */
+form.paperwork{padding:10px 18px 20px}
+form.paperwork label{display:block;font-family:'Almendra',serif;color:var(--forest);margin:14px 0 3px;font-size:1.02rem}
+form.paperwork input[type=text],form.paperwork textarea{width:100%;padding:9px 11px;border:1px solid #c9b47a;background:#fffdf5;font:inherit;font-size:1rem;color:var(--ink);border-radius:4px}
+form.paperwork textarea{min-height:70px;resize:vertical}
+form.paperwork .hint{font-size:.92rem;font-style:italic;color:#5d4c33;margin:2px 0 0}
+form.paperwork button.btn{margin-top:18px;background:var(--moss);color:var(--parchment);border:1px solid var(--forest);padding:12px 26px;font-family:'Almendra',serif;font-size:1.15rem;border-radius:4px;cursor:pointer}
+form.paperwork button.btn:hover{background:var(--forest)}
+@media print{form.paperwork input,form.paperwork textarea{border:none;background:transparent}form.paperwork button{display:none}}

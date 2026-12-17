@@ -35,60 +35,120 @@
 <h2>Free and discounted visits</h2>
 <p>Free and discounted visits happen when I'm already going to be in your town anyway. It keeps gas costs down for both of us, and it means the schedule does the negotiating, not a fee chart.</p>
 <div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-<div class="paperwork">
-<h2>The paperwork (the quest log)</h2>
-<p>Before I knock on your door, I want to know your beasts the way you know them. Fill out what you can beforehand, by text or on paper, and we'll finish the rest together at the intake over coffee. Yes, even the embarrassing bits. The goblin has heard worse. The goblin has probably caused worse.</p>
+<form class="paperwork" action="https://formsubmit.co/littlebearkenai@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New intake paperwork from the All Paws In site">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_honey" value="leave_this_empty">
+<p>Before I knock on your door, I want to know your beasts the way you know them. Fill out what you can here and send it straight to me; whatever is missing, we'll finish together at the intake over coffee. Yes, even the embarrassing bits. The goblin has heard worse. The goblin has probably caused worse.</p>
 <h3>First, the basics</h3>
-<ul>
-<li>Your name, address, and the best number to reach you. Ravens accepted, texting faster.</li>
-<li>Which services you want, and how often: walks, overnights, the full beastie retirement plan?</li>
-<li>Who else has keys, codes, or strong opinions about your pets</li>
-</ul>
-<h3>The crew (one scroll per beastie)</h3>
-<ul>
-<li>Name, species, breed, age, and whether they've been "fixed." No judgment. Some of us are works in progress.</li>
-<li>Temperament in three words. Bonus points for "menace."</li>
-<li>Fears, triggers, and ancient grudges: the vacuum, the doorbell, that one corner of the hallway, the bird they saw in 2019</li>
-<li>Any bite history, scuffles, or "does not forgive quickly" notes. Honesty earns treats. Theirs, not yours.</li>
-<li>Health stuff: conditions, allergies, and every medication (what it's called, when, how much, and how you get it into them). I have dueled cats over pills and I carry strategies.</li>
-<li>Your vet: clinic name and phone number</li>
-<li>An emergency backup human: name, number, and how they're related to you</li>
-<li>Feeding: what, when, how much, where, and which treats are legal versus smuggled contraband</li>
-<li>Walk details: harness or collar, usual route, pulling habits, and their honest recall score. "Come" means come back now, not within a few business days.</li>
-<li>House habits: potty schedule, litter quirks, accident history, and escape-artist rating. Door-dasher or full Houdini?</li>
-<li>Words they actually know. Be honest about "come."</li>
-<li>How they feel about other animals, kids, strangers, and delivery people. If the mailman is a sworn nemesis, I want that in writing.</li>
-</ul>
+<label for="Your name">Your name</label>
+<input type="text" id="Your name" name="Your name">
+
+<label for="Your address and town">Your address and town</label>
+<input type="text" id="Your address and town" name="Your address and town">
+
+<label for="Your phone number">Best number to reach you</label>
+<input type="text" id="Your phone number" name="Your phone number">
+<p class="hint">Ravens accepted, texting faster.</p>
+<label for="Services wanted">Which services you want, and how often</label>
+<input type="text" id="Services wanted" name="Services wanted">
+<p class="hint">Walks, overnights, the full beastie retirement plan?</p>
+<label for="Others with keys or codes">Who else has keys, codes, or strong opinions about your pets</label>
+<input type="text" id="Others with keys or codes" name="Others with keys or codes">
+
+<h3>The crew (one scroll per beastie; start each line with their name)</h3>
+<label for="Crew roster">The roster</label>
+<textarea id="Crew roster" name="Crew roster"></textarea>
+<p class="hint">Name, species, breed, age, and whether they've been 'fixed.' No judgment. Some of us are works in progress.</p>
+<label for="Temperament">Temperament</label>
+<textarea id="Temperament" name="Temperament"></textarea>
+<p class="hint">Three words each. Bonus points for 'menace.'</p>
+<label for="Fears and grudges">Fears, triggers, and ancient grudges</label>
+<textarea id="Fears and grudges" name="Fears and grudges"></textarea>
+<p class="hint">The vacuum, the doorbell, that one corner, the bird they saw in 2019.</p>
+<label for="Bite history">Bite history, scuffles, or 'does not forgive quickly' notes</label>
+<textarea id="Bite history" name="Bite history"></textarea>
+<p class="hint">Honesty earns treats. Theirs, not yours.</p>
+<label for="Health and medications">Health stuff</label>
+<textarea id="Health and medications" name="Health and medications"></textarea>
+<p class="hint">Conditions, allergies, and every medication: name, when, dose, and how you get it into them.</p>
+<label for="Vet name and phone">Your vet: clinic name and phone number</label>
+<input type="text" id="Vet name and phone" name="Vet name and phone">
+
+<label for="Emergency backup human">An emergency backup human</label>
+<input type="text" id="Emergency backup human" name="Emergency backup human">
+<p class="hint">Name, number, and how they're related to you.</p>
+<label for="Feeding details">Feeding</label>
+<textarea id="Feeding details" name="Feeding details"></textarea>
+<p class="hint">What, when, how much, where, and which treats are legal versus smuggled contraband.</p>
+<label for="Walk details">Walk details</label>
+<textarea id="Walk details" name="Walk details"></textarea>
+<p class="hint">Harness or collar, usual route, pulling habits, and their honest recall score. 'Come' means now, not within a few business days.</p>
+<label for="House habits">House habits</label>
+<textarea id="House habits" name="House habits"></textarea>
+<p class="hint">Potty schedule, litter quirks, accident history, and escape-artist rating: door-dasher or full Houdini?</p>
+<label for="Known words">Words they actually know</label>
+<textarea id="Known words" name="Known words"></textarea>
+<p class="hint">Be honest about 'come.'</p>
+<label for="Social opinions">How they feel about other animals, kids, strangers, and delivery people</label>
+<textarea id="Social opinions" name="Social opinions"></textarea>
+<p class="hint">If the mailman is a sworn nemesis, I want that in writing.</p>
 <h3>The routine</h3>
-<ul>
-<li>Which days and times I'm needed, and what a normal visit looks like from the beastie's point of view</li>
-<li>Where the leashes, food, litter, and supplies live. Every castle has an armory. Show me yours.</li>
-<li>Gates, crates, and any door that requires a trick to open. I need to know the tricks before I'm standing there with a dog and no clue.</li>
-<li>If I'm watching the house: trash day, plants that wilt when you look away, and anything on a timer</li>
-</ul>
+<label for="Visit schedule">Which days and times I'm needed, and what a normal visit looks like</label>
+<textarea id="Visit schedule" name="Visit schedule"></textarea>
+
+<label for="Where supplies live">Where the leashes, food, litter, and supplies live</label>
+<textarea id="Where supplies live" name="Where supplies live"></textarea>
+<p class="hint">Every castle has an armory. Show me yours.</p>
+<label for="Gates and tricky doors">Gates, crates, and any door that requires a trick to open</label>
+<textarea id="Gates and tricky doors" name="Gates and tricky doors"></textarea>
+<p class="hint">I need to know the tricks before I'm standing there with a dog and no clue.</p>
+<label for="House-watching extras">If I'm watching the house: trash day, plants, timers, anything on a schedule</label>
+<textarea id="House-watching extras" name="House-watching extras"></textarea>
+
 <h3>The house rules (what I absolutely may not do or touch)</h3>
-<ul>
-<li>Rooms I may not enter, and doors that must stay shut. Mark them well, for I am curious by nature.</li>
-<li>Objects that are off-limits: heirlooms, paperwork, cabinets, the thermostat, the good snacks. The goblin can resist most things, but label the snacks.</li>
-<li>Feeding rules: no table scraps, no sneaking extras, no exceptions however tragic the eyes become. I am not strong. Write the rules down anyway.</li>
-<li>Anything else forbidden. List it all. I would rather ask twice than break once.</li>
-<li>For overnights: alarm or security notes, and the wifi password if you want updates with photos</li>
-</ul>
+<label for="Forbidden rooms">Rooms I may not enter, and doors that must stay shut</label>
+<textarea id="Forbidden rooms" name="Forbidden rooms"></textarea>
+<p class="hint">Mark them well, for I am curious by nature.</p>
+<label for="Forbidden objects">Objects that are off-limits</label>
+<textarea id="Forbidden objects" name="Forbidden objects"></textarea>
+<p class="hint">Heirlooms, paperwork, cabinets, the thermostat, the good snacks. The goblin can resist most things, but label the snacks.</p>
+<label for="Feeding rules">Feeding rules</label>
+<textarea id="Feeding rules" name="Feeding rules"></textarea>
+<p class="hint">No table scraps, no sneaking extras, no exceptions however tragic the eyes become. I am not strong. Write the rules down anyway.</p>
+<label for="Anything else forbidden">Anything else forbidden</label>
+<textarea id="Anything else forbidden" name="Anything else forbidden"></textarea>
+<p class="hint">List it all. I would rather ask twice than break once.</p>
+<label for="Alarm and wifi notes">Overnights only: alarm or security notes, and the wifi password if you want updates with photos</label>
+<input type="text" id="Alarm and wifi notes" name="Alarm and wifi notes">
+
 <h3>If something goes wrong</h3>
-<ul>
-<li>What counts as an emergency for your beast. A torn nail? A skipped meal? Three hours of suspicious silence?</li>
-<li>Your preferred vet, plus the nearest after-hours clinic, because trouble does not respect office hours</li>
-<li>Your emergency contact: name, number, and relationship</li>
-<li>What you want texted or called about, and when. Doom updates? Only good news? Daily paw-dates with pictures?</li>
-</ul>
+<label for="What counts as an emergency">What counts as an emergency for your beast</label>
+<textarea id="What counts as an emergency" name="What counts as an emergency"></textarea>
+<p class="hint">A torn nail? A skipped meal? Three hours of suspicious silence?</p>
+<label for="Emergency vet options">Your preferred vet, plus the nearest after-hours clinic</label>
+<input type="text" id="Emergency vet options" name="Emergency vet options">
+<p class="hint">Trouble does not respect office hours.</p>
+<label for="Emergency contact details">Emergency contact: name, number, and relationship</label>
+<input type="text" id="Emergency contact details" name="Emergency contact details">
+
+<label for="Update preferences">What you want texted or called about, and when</label>
+<input type="text" id="Update preferences" name="Update preferences">
+<p class="hint">Doom updates? Only good news? Daily paw-dates with pictures?</p>
 <h3>The coin</h3>
-<ul>
-<li>A rough budget range, if you have one in mind. Stays between us, unlike the story of the great vomit incident.</li>
-<li>Anything from the unpriced shelf: chores, plants, mail pickup, training, or something I haven't thought of yet</li>
-<li>Anything I should know about your situation so the sliding scale lands fair for both of us. No judgment. The goblin has been broke too.</li>
-</ul>
-<p class="note">You can copy these into a text, or we fill the whole scroll in together at the intake. Either way, nothing starts until it's done.</p>
-</div>
+<label for="Budget range">A rough budget range, if you have one in mind</label>
+<input type="text" id="Budget range" name="Budget range">
+<p class="hint">Stays between us, unlike the story of the great vomit incident.</p>
+<label for="Unpriced shelf picks">Anything from the unpriced shelf: chores, plants, mail pickup, training, or something new</label>
+<input type="text" id="Unpriced shelf picks" name="Unpriced shelf picks">
+
+<label for="Sliding-scale notes">Anything I should know about your situation so the sliding scale lands fair</label>
+<textarea id="Sliding-scale notes" name="Sliding-scale notes"></textarea>
+<p class="hint">No judgment. The goblin has been broke too.</p>
+<button class="btn" type="submit">Send the scroll to Kenai</button>
+<p class="hint" style="margin-top:10px">This sends straight to Kenai's inbox, and you'll hear back not long after the kettle boils.</p>
+</form>
 <div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 <p class="note">Bring the beasties to the meet. All of them. Yes, even the one with opinions.</p>
 <section class="contact-strip">
