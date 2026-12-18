@@ -1,0 +1,13 @@
+# All Paws In notice board posts. How to use this file:
+# Add a post as its own block: first line DATE | KIND | HEADLINE, then the words on the next line.
+# KIND is one of: news, event, tinkering. Leave a blank line between posts.
+# Lines starting with # (like these) are ignored, so leave them be.
+
+2026-12-18 | news | The gate is open
+If you wandered in from a flyer, a friend, or a search: hello. I take every kind of beast, hooved, furry or scaly. Same-day bookings are welcome when the day allows, and every new household starts with a free intake visit. The full picture lives under Services & Coin.
+
+2026-12-18 | news | Booking through Yule and Christmas
+I work the holidays, so the beasts keep their routine while the humans panic-buy cinnamon. If a family gathering sneaks up on me, you'll hear from me well ahead of time, never the morning of. Households that have done their intake can use the Book a Visit page.
+
+2026-12-18 | news | Stickers hit the shelf
+Handmade stickers are now a thing at the workbench, magnets too. Text the goblin to see what's in the tin.

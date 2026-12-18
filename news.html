@@ -24,15 +24,63 @@
 <p class="lead">News from the den, doings worth marking down, and an honest account of what the goblin is tinkering with. Everything here is posted by the goblin&#8217;s own hand. The beasts have their own corner at the bottom, so the den&#8217;s word always sits up top.</p>
 <div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 <h2>Fresh from the den</h2>
+<div id="den-posts">
 <div class="post"><p class="postdate">December 18</p><p><strong>The gate is open.</strong> If you wandered in from a flyer, a friend, or a search: hello. I take every kind of beast, hooved, furry or scaly. Same-day bookings are welcome when the day allows, and every new household starts with a free intake visit. The full picture lives under <a href="services.html">Services &amp; Coin</a>.</p></div>
 <div class="post"><p class="postdate">December 18</p><p><strong>Booking through Yule and Christmas.</strong> I work the holidays, so the beasts keep their routine while the humans panic-buy cinnamon. If a family gathering sneaks up on me, you&#8217;ll hear from me well ahead of time, never the morning of. Households that have done their intake can use the <a href="book.html">Book a Visit</a> page.</p></div>
+</div>
 <h2>Markings on the calendar</h2>
-<p>Nothing pinned yet. When there&#8217;s a doings worth leaving the house for (a clinic day, a craft fair, a full shelf), it lands here first.</p>
+<div id="cal-posts"><p>Nothing pinned yet. When there&#8217;s a doings worth leaving the house for (a clinic day, a craft fair, a full shelf), it lands here first.</p></div>
 <h2>What the goblin is tinkering with</h2>
-<ul class="plain">
+<div id="tink-posts"><ul class="plain">
 <li>Real prices are landing on <a href="shop.html">The Workshop</a> shelf: outright prices, not sliding-scale ones, and lower than most shops would dare.</li>
 <li>The <a href="#corner">Pet Corner</a> just opened at the bottom of this page. Send in a beast.</li>
-</ul>
+</ul></div>
+<script>
+(function(){
+  function renderPosts(list, box, maker){
+    if(!box || !list.length) return;
+    box.innerHTML = '';
+    list.forEach(function(p){ box.appendChild(maker(p)); });
+  }
+  function postCard(p){
+    var d = document.createElement('div'); d.className = 'post';
+    var dt = document.createElement('p'); dt.className = 'postdate'; dt.textContent = p.date;
+    var b = document.createElement('p');
+    var st = document.createElement('strong'); st.textContent = p.head + '. ';
+    b.appendChild(st); b.appendChild(document.createTextNode(p.body));
+    d.appendChild(dt); d.appendChild(b);
+    return d;
+  }
+  fetch('posts.txt', {cache: 'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(text){
+    var blocks = text.split(/\n\s*\n/), posts = [];
+    blocks.forEach(function(block){
+      var lines = block.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l && l.charAt(0) !== '#'; });
+      if(lines.length < 1) return;
+      var parts = lines[0].split('|').map(function(x){ return x.trim(); });
+      if(parts.length < 3 || !parts[2]) return;
+      var date = parts[0];
+      if(/^\d{4}-\d{2}-\d{2}$/.test(date)){
+        var mo = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var bits = date.split('-');
+        date = mo[parseInt(bits[1],10) - 1] + ' ' + parseInt(bits[2],10);
+      }
+      posts.push({date: date, kind: (parts[1] || 'news').toLowerCase(), head: parts[2], body: lines.slice(1).join(' ')});
+    });
+    if(!posts.length) return;
+    var buckets = {news: [], event: [], tinkering: []};
+    posts.slice().reverse().forEach(function(p){ (buckets[p.kind] || buckets.news).push(p); });
+    renderPosts(buckets.news, document.getElementById('den-posts'), postCard);
+    renderPosts(buckets.event, document.getElementById('cal-posts'), postCard);
+    renderPosts(buckets.tinkering, document.getElementById('tink-posts'), function(p){
+      var ul = document.createElement('ul'); ul.className = 'plain';
+      var li = document.createElement('li');
+      li.textContent = p.date ? p.date + ' — ' + p.head + '. ' + p.body : p.head + '. ' + p.body;
+      ul.appendChild(li);
+      return ul;
+    });
+  }).catch(function(){});
+})();
+</script>
 <div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 <h2 id="corner">The Pet Corner</h2>
 <div class="cornerbox">
@@ -56,6 +104,6 @@
 <button class="btn" type="submit">Send the beast to the corner</button>
 </form>
 </div>
-<div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><section class="contact-strip"><h2>Send word</h2><p>The fastest raven is a text.</p><div class="btns"><a class="btn" href="tel:+15074790001">Call (507) 479-0001</a><a class="btn ghost" href="sms:+15074790001">Text me about your pets</a></div></section></main></div><footer><p>All Paws In &middot; St. Peter, MN &middot; <a href="tel:+15074790001">(507) 479-0001</a></p><p class="small">Handmade in Minnesota, one paw at a time. No goblins were harmed in the making of this website.</p></footer>
+<div class="knot" aria-hidden="true"><svg viewBox="0 0 480 28" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,14 Q20.0,4 40,14 Q60.0,24 80,14 Q100.0,4 120,14 Q140.0,24 160,14 Q180.0,4 200,14 Q220.0,24 240,14 Q260.0,4 280,14 Q300.0,24 320,14 Q340.0,4 360,14 Q380.0,24 400,14 Q420.0,4 440,14 Q460.0,24 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M0,14 Q20.0,24 40,14 Q60.0,4 80,14 Q100.0,24 120,14 Q140.0,4 160,14 Q180.0,24 200,14 Q220.0,4 240,14 Q260.0,24 280,14 Q300.0,4 320,14 Q340.0,24 360,14 Q380.0,4 400,14 Q420.0,24 440,14 Q460.0,4 480,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><section class="contact-strip"><h2>Send word</h2><p>The fastest raven is a text.</p><div class="btns"><a class="btn" href="sms:+15074790001">Text (507) 479-0001</a><a class="btn ghost" href="tel:+15074790001">Call (507) 479-0001</a></div></section></main></div><footer><p>All Paws In &middot; St. Peter, MN &middot; <a href="tel:+15074790001">(507) 479-0001</a></p><p class="small">Handmade in Minnesota, one paw at a time. No goblins were harmed in the making of this website.</p></footer>
 </body>
 </html>
