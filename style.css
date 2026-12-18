@@ -79,3 +79,10 @@ form.paperwork button.btn:hover{background:var(--forest)}
 @media print{form.paperwork input,form.paperwork textarea{border:none;background:transparent}form.paperwork button{display:none}}
 .privacy-note{margin:0 0 18px}
 .privacy-note h3{margin:0 0 6px;color:var(--forest)}
+
+/* notice board */
+.post{background:var(--card);border:1px solid #d8c79a;border-radius:6px;padding:12px 18px;margin:12px 0}
+.postdate{font-family:'Almendra',serif;color:var(--rust);font-size:.95rem;margin:0 0 4px}
+.post p{margin:8px 0 2px}
+.cornerbox{background:var(--parchment-2);border:2px dashed #c9b47a;border-radius:6px;padding:6px 18px 18px;margin:16px 0}
+.cornerbox form.paperwork{background:var(--card)}
